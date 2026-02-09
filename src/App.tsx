@@ -6,6 +6,7 @@ import { Lightbulb, Building2, ArrowUpCircle } from "lucide-react";
 import { useState } from "react";
 import { RegistrationForm } from "./components/RegistrationForm";
 import { Dashboard } from "./components/Dashboard";
+import { Header } from "./components/Header";
 
 export default function App() {
   const [showRegistrationModal, setShowRegistrationModal] = useState(false);
@@ -37,18 +38,19 @@ export default function App() {
 
   return (
     <div className="relative w-full h-screen">
+      <Header onRegisterClick={() => setShowRegistrationModal(true)} />
       {/* Flow Field Background */}
-      <NeuralBackground 
+      <NeuralBackground
         color="#818cf8" // Indigo-400
         trailOpacity={0.1} // Lower = longer trails
         particleCount={600}
         speed={0.8}
       />
-      
+
       {/* Hero Content Overlay */}
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="text-center z-10 px-4 max-w-4xl mx-auto">
-          
+
           <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight">
             <div className="flex flex-col items-center gap-2">
               <div>
@@ -62,7 +64,7 @@ export default function App() {
               </span>
             </div>
           </h1>
-          
+
           <div className="h-[100px] md:h-[120px] flex items-center justify-center mb-8">
             <GooeyText
               texts={[
@@ -77,24 +79,24 @@ export default function App() {
               className="w-full max-w-4xl"
             />
           </div>
-          
+
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <Button 
-              size="lg" 
+            <Button
+              size="lg"
               className="bg-white text-black hover:bg-white/90 gap-2 rounded-full px-8"
               onClick={() => setShowRegistrationModal(true)}
             >
               Submit Idea
               <ArrowRight className="size-4" />
             </Button>
-            <Button 
-              size="lg" 
+            <Button
+              size="lg"
               className="bg-white/10 backdrop-blur-sm text-white/70 hover:bg-white/20 hover:text-white rounded-full px-8 border-0"
             >
               Learn More
             </Button>
           </div>
-          
+
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
             <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg p-6">
               <div className="flex items-center gap-3 mb-3">
